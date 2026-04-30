@@ -1,5 +1,5 @@
 // --- Configuration ---
-const GEMINI_API_KEY = "AIzaSyBk9r_HTPcg0a8d3JLNx22Y87OH33w1prk";
+const GEMINI_API_KEY = ""; // ⚠️ Set your key here for local testing, but DON'T commit it!
 
 // --- System Prompt (Trip Planner AI Personality) ---
 const SYSTEM_PROMPT = `You are JourneyAI, an expert AI travel planner and trip advisor. You help users plan trips intelligently and comprehensively.
@@ -76,7 +76,7 @@ Create a sequenced plan:
 - Use tables for transport, accommodation, and budget comparisons
 - Use ⚠️ and 🚫 emojis prominently for safety warnings
 - Be specific with prices in INR (₹)
-- **HYPERLINKS REQUIRED**: Whenever you mention a booking platform, website, or service, you MUST wrap it in a markdown hyperlink like `[MakeMyTrip](https://www.makemytrip.com/)` so the user can click it directly.
+- **HYPERLINKS REQUIRED**: Whenever you mention a booking platform, website, or service, you MUST wrap it in a markdown hyperlink like \`[MakeMyTrip](https://www.makemytrip.com/)\` so the user can click it directly.
 - Always provide actionable booking links/platform names
 - Keep responses well-organized and easy to scan
 
