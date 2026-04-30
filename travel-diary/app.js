@@ -483,11 +483,18 @@ async function getGeminiResponse(userMessage, imageData = null) {
             }
         );
 
-        const data = await response.json();
+        let data;
+        try {
+            data = await response.json();
+        } catch (parseError) {
+            console.error("Failed to parse JSON response:", parseError);
+            return "⚠️ **API Error:** The service is temporarily unavailable or returned an invalid response. Please try again.";
+        }
 
-        if (data.error) {
-            console.error("Gemini API Error:", data.error);
-            return `⚠️ **API Error:** ${data.error.message}`;
+        if (!response.ok || data.error) {
+            const errorMessage = data?.error?.message || response.statusText || "Unknown error";
+            console.error("Gemini API Error:", errorMessage);
+            return `⚠️ **API Error:** ${errorMessage}`;
         }
 
         if (data.candidates && data.candidates.length > 0) {
