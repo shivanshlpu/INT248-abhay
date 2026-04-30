@@ -431,10 +431,6 @@ function buildConversationHistory(tripLogs) {
 
 // --- Gemini API Call (Multimodal with Context) ---
 async function getGeminiResponse(userMessage, imageData = null) {
-    if (!GEMINI_API_KEY || GEMINI_API_KEY === "YOUR_API_KEY_HERE") {
-        return "⚠️ Please set your Gemini API key at the top of `app.js` to use the AI chatbot.";
-    }
-
     try {
         // Get current trip for conversation history
         const trip = trips.find(t => t.id === currentTripId);
@@ -476,7 +472,7 @@ async function getGeminiResponse(userMessage, imageData = null) {
         };
 
         const response = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${GEMINI_API_KEY}`,
+            `/.netlify/functions/gemini`,
             {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
