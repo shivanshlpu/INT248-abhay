@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JourneyAI - AI-Powered Trip Planner</title>
+    <meta name="description" content="JourneyAI - Your intelligent AI trip planner. Upload rough plans, get transport options, hotel suggestions, itineraries, budget charts, and safety alerts.">
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Marked.js for Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- DOMPurify for safe HTML rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-plane-up"></i>
+                    <h2>JourneyAI</h2>
+                </div>
+            </div>
+            
+            <button class="new-trip-btn" id="newTripBtn">
+                <i class="fa-solid fa-plus"></i> New Trip Plan
+            </button>
+
+            <div class="past-trips">
+                <h3>Past Trips</h3>
+                <ul id="tripList">
+                    <!-- Dynamically populated by app.js -->
+                </ul>
+            </div>
+
+            <!-- Quick Actions Panel -->
+            <div class="quick-actions">
+                <h3>Quick Prompts</h3>
+                <button class="quick-action-btn" data-prompt="Plan a budget trip to Goa for 5 days under ₹15000">
+                    <i class="fa-solid fa-coins"></i> Budget Trip
+                </button>
+                <button class="quick-action-btn" data-prompt="What are the safety precautions for trekking in Himalayas during monsoon?">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Safety Check
+                </button>
+                <button class="quick-action-btn" data-prompt="Suggest best hostels and hangout places in Manali with ratings">
+                    <i class="fa-solid fa-bed"></i> Find Stays
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="header-info">
+                    <h1 id="currentTripTitle">Current Journey</h1>
+                    <p>AI-Powered Trip Planner</p>
+                </div>
+            </header>
+
+            <div class="chat-window" id="chatWindow">
+                <!-- Dynamically populated by app.js -->
+            </div>
+
+            <!-- Image Preview Strip (shown when image is selected) -->
+            <div class="image-preview-strip" id="imagePreviewStrip" style="display: none;">
+                <div class="image-preview-container">
+                    <img id="imagePreviewThumb" src="" alt="Upload preview">
+                    <button class="remove-image-btn" id="removeImageBtn" title="Remove image">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <span class="preview-label">Image attached — AI will analyze your trip plan</span>
+            </div>
+
+            <div class="input-area">
+                <form id="chatForm">
+                    <!-- Hidden file input for image upload -->
+                    <input type="file" id="imageUploadInput" accept="image/*" style="display: none;">
+                    <button type="button" class="action-btn" id="uploadImageBtn" title="Upload Trip Plan Image">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                    <input type="text" id="messageInput" placeholder="Describe your trip or upload a rough plan..." autocomplete="off">
+                    <button type="submit" class="send-btn" id="sendBtn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
