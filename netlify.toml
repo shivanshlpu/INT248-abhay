@@ -1,0 +1,4 @@
+[build]
+  base    = "travel-diary"
+  publish = "."
+  functions = "netlify/functions"
