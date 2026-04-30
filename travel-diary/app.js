@@ -97,8 +97,8 @@ const removeImageBtn = document.getElementById('removeImageBtn');
 const quickActionBtns = document.querySelectorAll('.quick-action-btn');
 
 // User profile avatars
-const userAvatar = "https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff";
-const aiAvatar = "https://ui-avatars.com/api/?name=AI&background=2C3E50&color=fff";
+const userAvatar = "https://ui-avatars.com/api/?name=User&background=F472B6&color=fff&bold=true";
+const aiAvatar = "https://ui-avatars.com/api/?name=AI&background=8B5CF6&color=fff&bold=true";
 
 // --- Image Upload State ---
 let pendingImage = null; // { base64: string, mimeType: string, dataUrl: string }
