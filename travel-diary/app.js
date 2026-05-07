@@ -82,6 +82,7 @@ Create a sequenced plan:
 
 If the user asks a follow-up question related to travel, use context from the conversation to give relevant answers.
 If the user just wants to chat or ask general travel questions, respond helpfully without forcing the full format.
+**IMPORTANT: At the end of every trip plan or itinerary you generate, you MUST ask the user: "Would you like to download this trip plan as a PDF? (Reply 'yes')".**
 **REMEMBER: NEVER answer questions outside the travel domain.**`;
 
 // --- Elements ---
@@ -119,7 +120,7 @@ if (typeof marked !== 'undefined') {
     });
 }
 if (typeof DOMPurify !== 'undefined') {
-    DOMPurify.addHook('afterSanitizeAttributes', function(node) {
+    DOMPurify.addHook('afterSanitizeAttributes', function (node) {
         if (node.tagName === 'A') {
             node.setAttribute('target', '_blank');
             node.setAttribute('rel', 'noopener noreferrer');
@@ -153,7 +154,7 @@ function loadTrips() {
         try {
             const parsed = JSON.parse(saved);
             if (parsed && parsed.length > 0) return parsed;
-        } catch(e) {
+        } catch (e) {
             console.error("Failed to parse saved trips", e);
         }
     }
@@ -279,13 +280,44 @@ function renderTripList() {
         const li = document.createElement('li');
         li.className = `trip-item ${trip.id === currentTripId ? 'active' : ''}`;
         const iconClass = trip.id === currentTripId ? 'fa-solid fa-book' : 'fa-solid fa-book-open';
+
         li.innerHTML = `
-            <i class="${iconClass}"></i>
-            <span>${trip.title}</span>
+            <div class="trip-item-content">
+                <i class="${iconClass}"></i>
+                <span>${trip.title}</span>
+            </div>
+            <button class="delete-trip-btn" title="Delete Trip">
+                <i class="fa-solid fa-trash"></i>
+            </button>
         `;
+
         li.addEventListener('click', () => loadTrip(trip.id));
+
+        const deleteBtn = li.querySelector('.delete-trip-btn');
+        deleteBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            deleteTrip(trip.id);
+        });
+
         tripListEl.appendChild(li);
     });
+}
+
+function deleteTrip(id) {
+    if (confirm("Are you sure you want to delete this trip?")) {
+        trips = trips.filter(t => t.id !== id);
+
+        if (trips.length === 0) {
+            createNewTrip();
+        } else {
+            saveTrips();
+            if (currentTripId === id) {
+                loadTrip(trips[0].id);
+            } else {
+                renderTripList();
+            }
+        }
+    }
 }
 
 function loadTrip(id) {
@@ -522,6 +554,74 @@ async function getGeminiResponse(userMessage, imageData = null) {
     }
 }
 
+// --- PDF Generation ---
+function generatePDF(markdownText) {
+    const container = document.createElement('div');
+    container.style.padding = '20px';
+    container.style.fontFamily = 'Arial, sans-serif';
+    container.style.color = '#333';
+    container.style.lineHeight = '1.6';
+
+    // Add CSS to prevent elements from being cut in half across pages
+    const style = document.createElement('style');
+    style.innerHTML = `
+        p, li, h1, h2, h3, h4, tr {
+            page-break-inside: avoid;
+        }
+    `;
+    container.appendChild(style);
+
+    const title = document.createElement('h1');
+    title.textContent = 'JourneyAI - Trip Plan';
+    title.style.color = '#2563eb';
+    title.style.borderBottom = '2px solid #e5e7eb';
+    title.style.paddingBottom = '10px';
+    container.appendChild(title);
+
+    const content = document.createElement('div');
+    content.innerHTML = renderMarkdown(markdownText);
+
+    const tables = content.querySelectorAll('table');
+    tables.forEach(table => {
+        table.style.width = '100%';
+        table.style.borderCollapse = 'collapse';
+        table.style.marginBottom = '15px';
+        const ths = table.querySelectorAll('th');
+        const tds = table.querySelectorAll('td');
+        ths.forEach(th => {
+            th.style.border = '1px solid #ddd';
+            th.style.padding = '8px';
+            th.style.backgroundColor = '#f3f4f6';
+            th.style.textAlign = 'left';
+        });
+        tds.forEach(td => {
+            td.style.border = '1px solid #ddd';
+            td.style.padding = '8px';
+        });
+    });
+
+    // Remove the prompt about downloading PDF from the generated document
+    content.innerHTML = content.innerHTML.replace(/Would you like to download this trip plan as a PDF\? \(Reply 'yes'\)/ig, '');
+
+    container.appendChild(content);
+
+    const opt = {
+        margin: 10,
+        filename: 'JourneyAI_Trip_Plan.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['css', 'legacy'] }
+    };
+
+    html2pdf().set(opt).from(container).save().then(() => {
+        addLogToTrip("✅ Your PDF has been downloaded successfully! Let me know if you need anything else.", false);
+    }).catch(err => {
+        console.error("PDF generation failed:", err);
+        addLogToTrip("⚠️ Sorry, there was an error generating your PDF. Please try again.", false);
+    });
+}
+
 // --- Form Submit Handler ---
 chatForm.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -530,6 +630,25 @@ chatForm.addEventListener('submit', async (e) => {
     const hasImage = pendingImage !== null;
 
     if (!message && !hasImage) return;
+
+    // Check if user is asking for PDF
+    const lowerMsg = message.toLowerCase();
+    if (lowerMsg === 'yes' || lowerMsg === 'yes please' || lowerMsg === 'yeah' || lowerMsg === 'yep') {
+        const trip = trips.find(t => t.id === currentTripId);
+        if (trip) {
+            const aiLogs = trip.logs.filter(l => !l.isUser);
+            if (aiLogs.length > 0) {
+                const lastAILog = aiLogs[aiLogs.length - 1];
+                if (lastAILog.text.includes("PDF")) {
+                    addLogToTrip(message, true);
+                    messageInput.value = '';
+                    addLogToTrip("Generating your PDF now... 📄 Please wait a moment.", false);
+                    generatePDF(lastAILog.text);
+                    return;
+                }
+            }
+        }
+    }
 
     // Determine the text to send
     const textToSend = message || "Please analyze this image and plan my trip based on it.";

@@ -5,21 +5,31 @@
 
 :root {
     /* Playful Geometric Color Palette */
-    --bg-primary: #FFFDF5;        /* Warm Cream/Off-White (Paper feel) */
-    --bg-secondary: #F1F5F9;      /* Slate 100 for sidebars/panels */
-    
-    --foreground: #1E293B;        /* Slate 800 (Dark text/borders) */
-    --text-muted: #64748B;        /* Slate 500 */
-    
-    --accent: #8B5CF6;            /* Vivid Violet (Primary) */
+    --bg-primary: #FFFDF5;
+    /* Warm Cream/Off-White (Paper feel) */
+    --bg-secondary: #F1F5F9;
+    /* Slate 100 for sidebars/panels */
+
+    --foreground: #1E293B;
+    /* Slate 800 (Dark text/borders) */
+    --text-muted: #64748B;
+    /* Slate 500 */
+
+    --accent: #8B5CF6;
+    /* Vivid Violet (Primary) */
     --accent-hover: #7C3AED;
-    --secondary-color: #F472B6;   /* Hot Pink */
-    --tertiary: #FBBF24;          /* Amber/Yellow */
-    --quaternary: #34D399;        /* Emerald/Mint */
-    
-    --border-dark: #1E293B;       /* Chunky dark borders */
-    --border-light: #E2E8F0;      /* Soft structural borders */
-    
+    --secondary-color: #F472B6;
+    /* Hot Pink */
+    --tertiary: #FBBF24;
+    /* Amber/Yellow */
+    --quaternary: #34D399;
+    /* Emerald/Mint */
+
+    --border-dark: #1E293B;
+    /* Chunky dark borders */
+    --border-light: #E2E8F0;
+    /* Soft structural borders */
+
     /* Alert Colors (Vibrant) */
     --danger-red: #EF4444;
     --danger-bg: #FEF2F2;
@@ -27,24 +37,24 @@
     --warning-bg: #FFFBEB;
     --success-green: #10B981;
     --success-bg: #ECFDF5;
-    
+
     /* Radii */
     --radius-sm: 8px;
     --radius-md: 16px;
     --radius-lg: 24px;
     --radius-full: 9999px;
-    
+
     /* Shadows - The "Pop" Shadow */
     --shadow-hard: 4px 4px 0px 0px var(--border-dark);
     --shadow-hard-hover: 6px 6px 0px 0px var(--border-dark);
     --shadow-hard-active: 2px 2px 0px 0px var(--border-dark);
-    
+
     --shadow-soft-hard: 6px 6px 0px 0px var(--border-light);
-    
+
     /* Transitions - Bouncy & Elastic */
     --transition-fast: 0.15s ease-out;
     --transition-bounce: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    
+
     /* Layout */
     --sidebar-width: 300px;
     --header-height: 70px;
@@ -57,7 +67,13 @@
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
-h1, h2, h3, h4, h5, h6, .outfit-text {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.outfit-text {
     font-family: 'Outfit', system-ui, sans-serif;
 }
 
@@ -156,7 +172,8 @@ body {
     overflow-y: auto;
 }
 
-.past-trips h3, .quick-actions h3 {
+.past-trips h3,
+.quick-actions h3 {
     font-family: 'Outfit', sans-serif;
     font-weight: 700;
     font-size: 0.875rem;
@@ -173,6 +190,7 @@ body {
 .trip-item {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 0.75rem;
     padding: 0.875rem 1rem;
     border-radius: var(--radius-md);
@@ -202,6 +220,42 @@ body {
 
 .trip-item.active i {
     color: var(--border-dark);
+}
+
+.trip-item-content {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.trip-item-content span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.delete-trip-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0.25rem;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+    opacity: 0;
+    flex-shrink: 0;
+}
+
+.trip-item:hover .delete-trip-btn {
+    opacity: 1;
+}
+
+.delete-trip-btn:hover {
+    color: var(--danger-red);
+    transform: scale(1.2);
 }
 
 /* Quick Actions Panel */
@@ -308,10 +362,12 @@ body {
 ::-webkit-scrollbar {
     width: 12px;
 }
+
 ::-webkit-scrollbar-track {
     background: var(--bg-primary);
     border-left: 2px solid var(--border-dark);
 }
+
 ::-webkit-scrollbar-thumb {
     background-color: var(--tertiary);
     border: 2px solid var(--border-dark);
@@ -327,8 +383,15 @@ body {
 }
 
 @keyframes popIn {
-    0% { opacity: 0; transform: scale(0.9) translateY(20px); }
-    100% { opacity: 1; transform: scale(1) translateY(0); }
+    0% {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
 }
 
 .message-wrapper.user {
@@ -353,7 +416,7 @@ body {
     /* Blob radius */
     border-radius: var(--radius-lg);
     border-top-left-radius: 4px;
-    
+
     border: 2px solid var(--border-dark);
     box-shadow: var(--shadow-hard);
     line-height: 1.6;
@@ -441,8 +504,13 @@ body {
 }
 
 @keyframes slideUp {
-    from { transform: translateY(100%); }
-    to { transform: translateY(0); }
+    from {
+        transform: translateY(100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
 }
 
 .image-preview-container {
@@ -502,10 +570,21 @@ body {
     letter-spacing: -0.02em;
 }
 
-.message-content h1 { font-size: 1.4rem; }
-.message-content h2 { font-size: 1.25rem; }
-.message-content h3 { font-size: 1.1rem; }
-.message-content h4 { font-size: 1rem; }
+.message-content h1 {
+    font-size: 1.4rem;
+}
+
+.message-content h2 {
+    font-size: 1.25rem;
+}
+
+.message-content h3 {
+    font-size: 1.1rem;
+}
+
+.message-content h4 {
+    font-size: 1rem;
+}
 
 .message-content h1:first-child,
 .message-content h2:first-child,
@@ -598,6 +677,7 @@ body {
 .message-content td:last-child {
     border-right: none;
 }
+
 .message-content tbody tr:last-child td {
     border-bottom: none;
 }
@@ -785,7 +865,8 @@ body {
 
 .send-btn i {
     font-size: 1.1rem;
-    margin-left: -2px; /* Center optical alignment */
+    margin-left: -2px;
+    /* Center optical alignment */
 }
 
 .send-btn:hover {
@@ -818,12 +899,26 @@ body {
     animation: typingBounce 1s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
 }
 
-.typing-dots span:nth-child(2) { animation-delay: 0.15s; background-color: var(--tertiary); }
-.typing-dots span:nth-child(3) { animation-delay: 0.3s; background-color: var(--quaternary); }
+.typing-dots span:nth-child(2) {
+    animation-delay: 0.15s;
+    background-color: var(--tertiary);
+}
+
+.typing-dots span:nth-child(3) {
+    animation-delay: 0.3s;
+    background-color: var(--quaternary);
+}
 
 @keyframes typingBounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px) scale(1.2); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px) scale(1.2);
+    }
 }
 
 /* ==================
@@ -836,15 +931,15 @@ body {
         height: 100vh;
         box-shadow: 10px 0 0 rgba(30, 41, 59, 0.1);
     }
-    
+
     .sidebar.open {
         transform: translateX(0);
     }
-    
+
     .mobile-menu-btn {
         display: block;
     }
-    
+
     .message-wrapper {
         max-width: 95%;
     }

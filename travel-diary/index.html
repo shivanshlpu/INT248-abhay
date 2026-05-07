@@ -1,22 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JourneyAI - AI-Powered Trip Planner</title>
-    <meta name="description" content="JourneyAI - Your intelligent AI trip planner. Upload rough plans, get transport options, hotel suggestions, itineraries, budget charts, and safety alerts.">
+    <meta name="description"
+        content="JourneyAI - Your intelligent AI trip planner. Upload rough plans, get transport options, hotel suggestions, itineraries, budget charts, and safety alerts.">
     <!-- Google Fonts for Modern Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Marked.js for Markdown rendering -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <!-- DOMPurify for safe HTML rendering -->
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+    <!-- html2pdf for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
     <div class="app-container">
         <!-- Sidebar -->
@@ -27,7 +34,7 @@
                     <h2>JourneyAI</h2>
                 </div>
             </div>
-            
+
             <button class="new-trip-btn" id="newTripBtn">
                 <i class="fa-solid fa-plus"></i> New Trip Plan
             </button>
@@ -45,10 +52,12 @@
                 <button class="quick-action-btn" data-prompt="Plan a budget trip to Goa for 5 days under ₹15000">
                     <i class="fa-solid fa-coins"></i> Budget Trip
                 </button>
-                <button class="quick-action-btn" data-prompt="What are the safety precautions for trekking in Himalayas during monsoon?">
+                <button class="quick-action-btn"
+                    data-prompt="What are the safety precautions for trekking in Himalayas during monsoon?">
                     <i class="fa-solid fa-triangle-exclamation"></i> Safety Check
                 </button>
-                <button class="quick-action-btn" data-prompt="Suggest best hostels and hangout places in Manali with ratings">
+                <button class="quick-action-btn"
+                    data-prompt="Suggest best hostels and hangout places in Manali with ratings">
                     <i class="fa-solid fa-bed"></i> Find Stays
                 </button>
             </div>
@@ -88,7 +97,8 @@
                     <button type="button" class="action-btn" id="uploadImageBtn" title="Upload Trip Plan Image">
                         <i class="fa-solid fa-image"></i>
                     </button>
-                    <input type="text" id="messageInput" placeholder="Describe your trip or upload a rough plan..." autocomplete="off">
+                    <input type="text" id="messageInput" placeholder="Describe your trip or upload a rough plan..."
+                        autocomplete="off">
                     <button type="submit" class="send-btn" id="sendBtn">
                         <i class="fa-solid fa-paper-plane"></i>
                     </button>
@@ -96,7 +106,8 @@
             </div>
         </main>
     </div>
-    
+
     <script src="app.js"></script>
 </body>
+
 </html>
