@@ -111,11 +111,19 @@ const aiAvatar = "https://ui-avatars.com/api/?name=AI&background=8B5CF6&color=ff
 // --- Image Upload State ---
 let pendingImage = null; // { base64: string, mimeType: string, dataUrl: string }
 
-// --- Configure Marked.js ---
+// --- Configure Marked.js & DOMPurify ---
 if (typeof marked !== 'undefined') {
     marked.setOptions({
         breaks: true,
         gfm: true,
+    });
+}
+if (typeof DOMPurify !== 'undefined') {
+    DOMPurify.addHook('afterSanitizeAttributes', function(node) {
+        if (node.tagName === 'A') {
+            node.setAttribute('target', '_blank');
+            node.setAttribute('rel', 'noopener noreferrer');
+        }
     });
 }
 
@@ -133,33 +141,39 @@ document.addEventListener('click', (e) => {
 });
 
 // --- State Management ---
-let trips = [
-    {
-        id: Date.now().toString(),
-        title: "Current Journey",
-        date: new Date().toISOString(),
-        logs: [
-            {
-                isUser: false,
-                text: `## 🌍 Welcome to JourneyAI!
+const LOCAL_STORAGE_KEY = 'journeyai_trips';
 
-I'm your **AI-powered trip planner**. Here's what I can do for you:
+function saveTrips() {
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(trips));
+}
 
-- 📸 **Upload a rough trip plan image** — I'll analyze it and plan everything
-- 🚂 **Transport options** — Train, bus, flight with booking links & discounts
-- 🏨 **Accommodation** — Best hostels/hotels sorted by rating & proximity
-- 📍 **Places to visit** — Tourist spots, historical places, hangout spots
-- 💰 **Budget planning** — Complete breakdown with money-saving tips
-- 📅 **Day-wise itinerary** — Optimized sequence with timings
-- ⚠️ **Safety alerts** — Weather, danger zones, permits, health advisories
-
-**Try saying:** *"Plan a 5-day trip to Manali from Delhi, budget ₹20000"*
-**Or upload an image** of your rough plan and I'll handle the rest! ✈️`,
-                time: getCurrentTime()
-            }
-        ]
+function loadTrips() {
+    const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+    if (saved) {
+        try {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.length > 0) return parsed;
+        } catch(e) {
+            console.error("Failed to parse saved trips", e);
+        }
     }
-];
+    return [
+        {
+            id: Date.now().toString(),
+            title: "Current Journey",
+            date: new Date().toISOString(),
+            logs: [
+                {
+                    isUser: false,
+                    text: `## 🌍 Welcome to JourneyAI!\n\nI'm your **AI-powered trip planner**. Here's what I can do for you:\n\n- 📸 **Upload a rough trip plan image** — I'll analyze it and plan everything\n- 🚂 **Transport options** — Train, bus, flight with booking links & discounts\n- 🏨 **Accommodation** — Best hostels/hotels sorted by rating & proximity\n- 📍 **Places to visit** — Tourist spots, historical places, hangout spots\n- 💰 **Budget planning** — Complete breakdown with money-saving tips\n- 📅 **Day-wise itinerary** — Optimized sequence with timings\n- ⚠️ **Safety alerts** — Weather, danger zones, permits, health advisories\n\n**Try saying:** *"Plan a 5-day trip to Manali from Delhi, budget ₹20000"*\n**Or upload an image** of your rough plan and I'll handle the rest! ✈️`,
+                    time: getCurrentTime()
+                }
+            ]
+        }
+    ];
+}
+
+let trips = loadTrips();
 let currentTripId = trips[0].id;
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -251,6 +265,7 @@ What destination are you dreaming about? 🌏`,
     };
     trips.unshift(newTrip);
     currentTripId = newTrip.id;
+    saveTrips();
     clearPendingImage();
     renderTripList();
     loadTrip(currentTripId);
@@ -304,6 +319,8 @@ function addLogToTrip(text, isUser, imageDataUrl = null) {
         trip.title = title;
         renderTripList();
     }
+
+    saveTrips();
 
     appendMessageDOM(text, isUser, time, imageDataUrl);
 }
